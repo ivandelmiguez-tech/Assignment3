@@ -1,0 +1,12 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+    <h1>Add Maintenance Record for {{ asset.name }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Save Maintenance Record</button>
+        <a href="{% url 'asset-list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}
+
